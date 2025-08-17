@@ -1,0 +1,69 @@
+import csv
+import os
+from datetime import datetime
+
+NAMA_FAIL = "data_rekod_kebun_durian_abah.csv"
+
+# Semak jika fail belum wujud, cipta dengan header
+def cipta_fail_jika_perlu():
+    if not os.path.exists(NAMA_FAIL):
+        with open(NAMA_FAIL, mode='w', newline='', encoding='utf-8') as fail:
+            penulis = csv.writer(fail)
+            penulis.writerow(["ID Pokok", "Jenis Durian", "Umur (tahun)", "Tarikh Ditanam", "Lokasi"])
+
+# Fungsi untuk tambah data pokok
+def tambah_data():
+    id_pokok = input("P001: ")
+    jenis = input("Masukan Durian Tembaga: ")
+    umur = input("Masukkan Umur Pokok (tahun): ")
+    tarikh_ditanam = input("Masukkan Tarikh Ditanam (cth: 2021-03-15): ")
+    lokasi = input("Masukkan Lokasi: ")
+
+    with open(NAMA_FAIL, mode='a', newline='', encoding='utf-8') as fail:
+        penulis = csv.writer(fail)
+        penulis.writerow([id_pokok, jenis, umur, tarikh_ditanam, lokasi])
+    
+    print("✅ Data pokok berjaya direkod!")
+
+# Fungsi untuk papar semua data
+def papar_data():
+    if not os.path.exists(NAMA_FAIL):
+        print("❌ Tiada data direkod lagi.")
+        return
+
+    with open(NAMA_FAIL, mode='r', encoding='utf-8') as fail:
+        pembaca = csv.reader(fail)
+        data = list(pembaca)
+
+        if len(data) <= 1:
+            print("❌ Tiada data direkod lagi.")
+            return
+
+        print("\n📋 Senarai Data Pokok Durian:")
+        for baris in data:
+            print(" | ".join(baris))
+
+# Menu utama
+def menu():
+    cipta_fail_jika_perlu()
+
+    while True:
+        print("\n===== SISTEM REKOD POKOK DURIAN =====")
+        print("1. Tambah Data Pokok")
+        print("2. Papar Semua Data")
+        print("3. Keluar")
+        pilihan = input("Pilih menu (1-3): ")
+
+        if pilihan == "1":
+            tambah_data()
+        elif pilihan == "2":
+            papar_data()
+        elif pilihan == "3":
+            print("Terima kasih. Program ditamatkan.")
+            break
+        else:
+            print("⚠️ Sila pilih opsyen yang sah.")
+
+# Jalankan program
+if __name__ == "__main__":
+    menu()
